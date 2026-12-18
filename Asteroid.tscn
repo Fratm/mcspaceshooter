@@ -1,9 +1,6 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://Asteroid.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/explosion/explosion0.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/explosion/explosion1.png" id="3"]
-[ext_resource type="Texture2D" path="res://assets/explosion/explosion2.png" id="4"]
 [ext_resource type="Texture2D" path="res://assets/large/a10000.png" id="5"]
 [ext_resource type="Texture2D" path="res://assets/large/a10001.png" id="6"]
 [ext_resource type="Texture2D" path="res://assets/large/a10002.png" id="7"]
@@ -52,7 +49,6 @@
 [ext_resource type="Texture2D" path="res://assets/small/a10013.png" id="50"]
 [ext_resource type="Texture2D" path="res://assets/small/a10014.png" id="51"]
 [ext_resource type="Texture2D" path="res://assets/small/a10015.png" id="52"]
-[ext_resource type="AudioStream" path="res://assets/sounds/rumble.ogg" id="53"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_iyd3o"]
 friction = 0.0
@@ -217,20 +213,6 @@ animations = [{
 "loop": 1,
 "name": &"2",
 "speed": 15.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4")
-}],
-"loop": 0,
-"name": &"explosion",
-"speed": 5.0
 }]
 
 [sub_resource type="CircleShape2D" id="2"]
@@ -255,9 +237,4 @@ frame = 9
 position = Vector2(8.41188, -2.9118)
 shape = SubResource("2")
 
-[node name="explosionSound" type="AudioStreamPlayer" parent="." unique_id=1402508747]
-stream = ExtResource("53")
-volume_db = -15.0
-
 [connection signal="body_entered" from="." to="." method="_on_Asteroid_body_entered"]
-[connection signal="animation_finished" from="Sprite2D" to="." method="_on_Sprite_animation_finished"]

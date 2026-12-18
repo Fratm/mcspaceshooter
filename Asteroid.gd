@@ -1,6 +1,7 @@
 extends RigidBody2D
 var bonusItem = preload("res://bonusItem.tscn")
 var ufo = preload("res://UFO.tscn")
+var explosionEffect = preload("res://AsteroidExplosion.tscn")
 
 # class member variables go here, for example:
 # var a = 2
@@ -8,10 +9,27 @@ var ufo = preload("res://UFO.tscn")
 var myLife = 100
 var hitCount = 0
 var hitprocess = false
+
+# Anything this far outside the 1920x1080 screen has escaped, whichever way it
+# went (fast asteroids can tunnel through the thin border walls, or get
+# squeezed through them by the player's ship).
+const PLAY_AREA = Rect2(-300, -300, 1920 + 600, 1080 + 600)
+
 func _ready():
-	# Called every time the node is added to the scene.
-	# Initialization here
+	add_to_group("asteroids")  # Main counts this group to know when a wave is over.
+	continuous_cd = RigidBody2D.CCD_MODE_CAST_RAY  # Makes tunneling through walls much less likely.
 	$Sprite2D.play("0")
+
+func _physics_process(_delta):
+	if not PLAY_AREA.has_point(global_position):
+		escapeScreen()
+
+# The asteroid got away: remove it without scoring.
+func escapeScreen():
+	if is_queued_for_deletion():
+		return
+	get_node("../../").waveEscaped += 1
+	queue_free()
 	
 #Debug Fnction DELETE ME
 func _input(event):
@@ -34,7 +52,11 @@ func _on_Asteroid_body_entered( body ):
 	# In Godot 4 use the body passed by the signal instead of get_colliding_bodies().
 	var test = [body]
 
-	# Count bullet hits for the wave stats (even if the roid is already exploding).
+	# Already destroyed this frame (queue_free happens at the end of the frame).
+	if is_queued_for_deletion():
+		return
+
+	# Count bullet hits for the wave stats.
 	if body.is_in_group("bullet"):
 		get_node("../../").waveHits += 1
 	
@@ -69,12 +91,8 @@ func _on_Asteroid_body_entered( body ):
 	
 	# If we hit the far left, then despawn, don't increment score.
 	if borderNode.get_node("borders").get_node("LeftWall") == test[0] :
-		var CurrentRoidCount = get_node("../../").roidCount
-		CurrentRoidCount -= 1
-		get_node("../../").roidCount = CurrentRoidCount
-		get_node("../../").waveEscaped += 1
 		hitprocess = false
-		queue_free()
+		escapeScreen()
 		return
 
 	hitCount += 1   #Count a hit..
@@ -82,26 +100,25 @@ func _on_Asteroid_body_entered( body ):
 	
 	#If this kills the asteroid, then we will decrease counter, and de-spawn the roid.
 	if (myLife <= 0) :
-		$Sprite2D.play("explosion")
-		$explosionSound.play()
-		## Decrease the roid counter.
-		var CurrentRoidCount = get_node("../../").roidCount
-		CurrentRoidCount -= 1
-		get_node("../../").roidCount = CurrentRoidCount
 		get_node("../../").waveDestroyed += 1
-		
-		await $explosionSound.finished # Finish out animation before removing object.
+
+		# Big explosion, then remove the asteroid right away so bullets
+		# fly straight through the explosion. (hitprocess stays true.)
+		spawnExplosion(position, true)
 		queue_free()
-		hitCount = 0
-		#$Sprite.play(var2str(hitCount))
+		return
 	else:
-		$Sprite2D.play("explosion")
-		
+		# Chip a piece off: small burst where we were hit, and show the
+		# next (smaller) asteroid sprite.
+		var hitPos = position
+		if body.is_in_group("bullet"):
+			hitPos = body.position
+		spawnExplosion(hitPos, false)
+		$Sprite2D.play(str(hitCount))
+
 		var currentScore = get_node("../../").score
 		var newScore = str(currentScore + 10)
 		get_node("../../").score = int (newScore)
-		$explosionSound.play()
-		#$Sprite.play(var2str(hitCount))
 		# Did we spawn a prize??
 		randomize()
 		var prizeChance = int ( randf_range(100 , 1000) )
@@ -117,15 +134,16 @@ func spawnBonus():
 	var myBonus = bonusItem.instantiate()
 	myBonus.setBonusPosition(position)
 	myBonus.add_collision_exception_with(self)  # Don't let the bonus and this roid shove each other apart.
-	get_parent().add_child(myBonus)
+	get_parent().add_child.call_deferred(myBonus)  # Can't add physics bodies inside a physics callback.
+
+# big = true when the asteroid is destroyed, false for a hit that only cracks it.
+func spawnExplosion(atPosition, big):
+	var boom = explosionEffect.instantiate()
+	boom.big = big
+	boom.position = atPosition
+	boom.velocity = linear_velocity * (0.6 if big else 1.0)
+	get_parent().add_child.call_deferred(boom)  # We're inside a physics callback.
 
 func spawnUFO():
 	var myUFO = ufo.instantiate()
 	get_parent().add_child(myUFO)
-
-func _on_Sprite_animation_finished():
-	# Go back to the damage frame for the current hit count (only "0".."2" exist).
-	if $Sprite2D.sprite_frames.has_animation(str(hitCount)):
-		$Sprite2D.play(str(hitCount))
-
-

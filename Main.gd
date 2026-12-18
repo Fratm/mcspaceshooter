@@ -85,7 +85,18 @@ func spawnRoid():
 		$pf.add_child(myRoid)
 		
 
+# How many asteroids are really still in play. Counting the actual nodes means
+# the wave can't get stuck waiting for an asteroid that has already gone.
+func countLiveRoids():
+	var n = 0
+	for r in get_tree().get_nodes_in_group("asteroids"):
+		if not r.is_queued_for_deletion():
+			n += 1
+	return n
+
 func _process(_delta):
+	if gameRunning:
+		roidCount = countLiveRoids()
 	## If wave ends, pop up a stats page..
 	if gameRunning && roidCount <= 0:
 		gameRunning = false

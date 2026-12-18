@@ -14,7 +14,6 @@ func _ready():
 # All overlay updates should be handled here from now on, via variables set in the main node.
 func _process(_delta):
 	# Update Overlay
-	print ("Score : " + str(mainNode.score))
 	$phaseBombs.set_text(str (mainNode.phaseBombsAvailable) )
 	$Score.set_text(str (mainNode.score) )
 	$Wave.set_text(str (mainNode.currentWave) )
