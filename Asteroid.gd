@@ -34,6 +34,10 @@ func _on_Asteroid_body_entered( body ):
 	# Lets get the node id of what we hit.
 	# In Godot 4 use the body passed by the signal instead of get_colliding_bodies().
 	var test = [body]
+
+	# Count bullet hits for the wave stats (even if the roid is already exploding).
+	if body.is_in_group("bullet"):
+		get_node("../../").waveHits += 1
 	
 	# If we are already processing a hit on this roid, lets return, to prevent race conditions
 	if hitprocess:
@@ -52,6 +56,7 @@ func _on_Asteroid_body_entered( body ):
 		playership.deployShields()
 		apply_impulse(Vector2(500,90))  # Godot 4: apply_impulse(impulse, position)
 		get_node("../../").shields -= 25
+		get_node("../../").waveShieldHits += 1
 		
 		
 		
@@ -68,6 +73,7 @@ func _on_Asteroid_body_entered( body ):
 		var CurrentRoidCount = get_node("../../").roidCount
 		CurrentRoidCount -= 1
 		get_node("../../").roidCount = CurrentRoidCount
+		get_node("../../").waveEscaped += 1
 		hitprocess = false
 		queue_free()
 		return
@@ -83,6 +89,7 @@ func _on_Asteroid_body_entered( body ):
 		var CurrentRoidCount = get_node("../../").roidCount
 		CurrentRoidCount -= 1
 		get_node("../../").roidCount = CurrentRoidCount
+		get_node("../../").waveDestroyed += 1
 		
 		await $explosionSound.finished # Finish out animation before removing object.
 		queue_free()
@@ -118,7 +125,8 @@ func spawnUFO():
 	get_parent().add_child(myUFO)
 
 func _on_Sprite_animation_finished():
-	$Sprite2D.play(str(hitCount))
-	pass # replace with function body
+	# Go back to the damage frame for the current hit count (only "0".."2" exist).
+	if $Sprite2D.sprite_frames.has_animation(str(hitCount)):
+		$Sprite2D.play(str(hitCount))
 
 

@@ -22,6 +22,22 @@ var bonusSpawned = false
 var phasebombfired = false
 var phaseBombsAvailable = 2
 
+# Per-wave stats, shown on the between-wave screen (NextWave.tscn).
+var waveShots = 0        # Bullets fired by the player
+var waveHits = 0         # Bullets that hit an asteroid
+var waveDestroyed = 0    # Asteroids destroyed
+var waveEscaped = 0      # Asteroids that got past the left edge
+var waveShieldHits = 0   # Times an asteroid hit the player
+var waveStartScore = 0   # Score when the wave began
+
+func resetWaveStats():
+	waveShots = 0
+	waveHits = 0
+	waveDestroyed = 0
+	waveEscaped = 0
+	waveShieldHits = 0
+	waveStartScore = score
+
 #Display Title Screen
 func _ready():
 	var myIntro = introScreen.instantiate()
@@ -48,6 +64,7 @@ func waveStart():
 	add_child(myPlayField)
 	#add_child(myOverlay)
 	$pf.add_child(myPlayer)
+	resetWaveStats()
 	spawnRoid()
 	
 	gameRunning = true
@@ -79,6 +96,7 @@ func _process(delta):
 		await next.tree_exited
 		currentWave += 1
 		roidCount = currentWave * 3 
+		resetWaveStats()
 		gameRunning = true
 		spawnRoid()
 	

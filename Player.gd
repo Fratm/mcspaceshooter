@@ -77,6 +77,7 @@ func _physics_process(delta):
 		myShot = bullet.instantiate()
 		myShot.setBulletPosition(playerPos)
 		get_parent().add_child(myShot)
+		get_node("../../").waveShots += 1
 		$sound.play()
 		
 		

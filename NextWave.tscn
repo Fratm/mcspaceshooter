@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://NextWave.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/eclipse.jpg" id="2"]
 [ext_resource type="FontFile" path="res://assets/fonts/SPACEMAN.TTF" id="3"]
+[ext_resource type="FontFile" path="res://assets/fonts/neuropol.ttf" id="4"]
 
 [node name="NextWave" type="Node2D" unique_id=1301227530]
 script = ExtResource("1")
@@ -12,62 +13,80 @@ position = Vector2(964.172, 564.438)
 texture = ExtResource("2")
 
 [node name="LabelWave" type="Label" parent="." unique_id=185561195]
-offset_left = 640.0
-offset_top = 250.0
-offset_right = 1299.0
-offset_bottom = 325.0
+offset_left = 60.0
+offset_top = 220.0
+offset_right = 1860.0
+offset_bottom = 310.0
+horizontal_alignment = 1
 theme_override_fonts/font = ExtResource("3")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
 theme_override_font_sizes/font_size = 64
 text = "Wave Stats"
 
 [node name="LabelWave2" type="Label" parent="." unique_id=359119169]
-offset_left = 644.0
-offset_top = 392.0
-offset_right = 1631.0
-offset_bottom = 467.0
-theme_override_fonts/font = ExtResource("3")
-theme_override_font_sizes/font_size = 64
+offset_left = 60.0
+offset_top = 380.0
+offset_right = 1860.0
+offset_bottom = 440.0
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("4")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 44
 text = "Blah Blah"
 
 [node name="LabelWave3" type="Label" parent="." unique_id=1761675568]
-offset_left = 644.0
+offset_left = 60.0
 offset_top = 470.0
-offset_right = 1303.0
-offset_bottom = 545.0
-theme_override_fonts/font = ExtResource("3")
-theme_override_font_sizes/font_size = 64
+offset_right = 1860.0
+offset_bottom = 530.0
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("4")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 44
 text = "Blah Blah"
 
 [node name="LabelWave4" type="Label" parent="." unique_id=1008886956]
-offset_left = 643.0
-offset_top = 549.0
-offset_right = 1302.0
-offset_bottom = 624.0
-theme_override_fonts/font = ExtResource("3")
-theme_override_font_sizes/font_size = 64
+offset_left = 60.0
+offset_top = 560.0
+offset_right = 1860.0
+offset_bottom = 620.0
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("4")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 44
 text = "Blah Blah"
 
 [node name="LabelWave5" type="Label" parent="." unique_id=1807151006]
-offset_left = 653.0
-offset_top = 632.0
-offset_right = 1312.0
-offset_bottom = 707.0
-theme_override_fonts/font = ExtResource("3")
-theme_override_font_sizes/font_size = 64
+offset_left = 60.0
+offset_top = 650.0
+offset_right = 1860.0
+offset_bottom = 710.0
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("4")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 44
 text = "Blah Blah"
 
 [node name="LabelWave6" type="Label" parent="." unique_id=800033156]
-offset_left = 660.0
-offset_top = 715.0
-offset_right = 1319.0
-offset_bottom = 790.0
-theme_override_fonts/font = ExtResource("3")
-theme_override_font_sizes/font_size = 64
+offset_left = 60.0
+offset_top = 740.0
+offset_right = 1860.0
+offset_bottom = 800.0
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("4")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 44
 text = "Blah Blah"
 
 [node name="Timer" type="Timer" parent="." unique_id=1043667957]
 process_mode = 1
-wait_time = 3.0
+wait_time = 6.0
 one_shot = true
 autostart = true
 

@@ -10,7 +10,7 @@ var var2
 var shotFired = false
 var shotOffset = 75
 func _ready():
-		pass
+		add_to_group("bullet")  # Lets asteroids count hits for the wave stats.
 		
 
 
