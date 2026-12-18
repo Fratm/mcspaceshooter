@@ -39,7 +39,7 @@ func deployShields():
 	$Sprite2D.play("default")
 	$shieldHit.stop()
 	
-func _physics_process(delta):
+func _physics_process(_delta):
 	
 	var isPlaying = get_node("../../").gameRunning
 	if !isPlaying:
@@ -86,7 +86,6 @@ func _physics_process(delta):
 	set_up_direction(UP)
 	move_and_slide()
 	motion = velocity
-	var lastMotion = motion.y
 
 func _input(event):
 	#Launch fbomb here!

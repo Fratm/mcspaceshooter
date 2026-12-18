@@ -14,10 +14,10 @@ func _ready():
 		
 
 
-func setBulletPosition(playerPosition):
+func setBulletPosition(playerTransform):
 
 		# Called before the bullet is added to the tree, so set the local position.
-		position = playerPosition.origin + Vector2(shotOffset, 0)  # Offset so we don't hit our own ship.
+		position = playerTransform.origin + Vector2(shotOffset, 0)  # Offset so we don't hit our own ship.
 		shotFired = true # Set shot fired to tru.
 
 #func _process(delta):
@@ -25,14 +25,14 @@ func setBulletPosition(playerPosition):
 #	# Update game logic here.
 #	pass
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	pass
 
 func _on_onscreen_screen_exited():
 	queue_free()
 
 
-func _on_Bullet_body_entered( body ):
+func _on_Bullet_body_entered(_body):
 
 	queue_free()
 	pass # replace with function body

@@ -13,7 +13,7 @@ func _ready():
 #	# Called every frame. Delta is time since last frame.
 #	# Update game logic here.
 #	pass
-func _physics_process(delta):
+func _physics_process(_delta):
 		motion.x = SPEED
 		#motion.y = GRAVITY
 		set_velocity(motion)

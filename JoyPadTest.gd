@@ -17,7 +17,7 @@ func joy_con_changed(deviceid, isConnected):
 			print("Recognized controller")
 			print(Input.get_joy_name(0))
 
-func _process(delta):
+func _process(_delta):
 	
 	if Input.get_connected_joypads().size() > 0:
 		for i in range(16):

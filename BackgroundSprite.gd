@@ -10,6 +10,6 @@ func _ready():
 	# Initialization here
 	pass
 
-func _process(delta):
+func _process(_delta):
 	position.x -= scrollSpeed
 #	pass

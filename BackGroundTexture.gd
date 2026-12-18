@@ -10,7 +10,7 @@ func _ready():
 	# Initialization here
 	pass
 
-func _process(delta):
+func _process(_delta):
 	var rectX = position.x - scrollSpeed
 	var rectY =  position.y
 	position -= Vector2(rectX,rectY)

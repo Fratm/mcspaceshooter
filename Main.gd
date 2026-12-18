@@ -85,7 +85,7 @@ func spawnRoid():
 		$pf.add_child(myRoid)
 		
 
-func _process(delta):
+func _process(_delta):
 	## If wave ends, pop up a stats page..
 	if gameRunning && roidCount <= 0:
 		gameRunning = false

@@ -10,7 +10,7 @@ func _ready():
 	# Initialization here
 	pass
 
-func _process(delta):
+func _process(_delta):
 	if count > 60 :
 		count = 0
 		if flash == true:

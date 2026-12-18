@@ -13,7 +13,6 @@ func _ready():
 	# Initialization here
 	var myBackground = get_node("../").bgimage
 	$background.texture = load( myBackground )
-	$background
 	$levelMusic.play()
 	updateOverlay()
 	
@@ -30,7 +29,7 @@ func updateOverlay():
 	get_node("overlay/roidCounter").set_text( str(myRoidCount) )
 	get_node("overlay/Shields").value =  int (myShields) 
 
-func _process(delta):
+func _process(_delta):
 	updateOverlay()
 #	# Called every frame. Delta is time since last frame.
 #	# Update game logic here.

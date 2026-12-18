@@ -13,13 +13,13 @@ func _ready():
 	else:
 		get_node("../../").bonusSpawned = true
 
-func _process(delta):
+func _process(_delta):
 	$Sprite2D.rotation +=1
 	
-func setBonusPosition(bonusPosition):
-	return
-	position = bonusPosition.origin
-	linear_velocity = Vector2(500,0)
+# Currently a no-op (as in the original game): the bonus item spawns at the
+# position set in bonusItem.tscn rather than where the asteroid was.
+func setBonusPosition(_bonusPosition):
+	pass
 
 
 func _on_bonusItem_body_entered( body ):

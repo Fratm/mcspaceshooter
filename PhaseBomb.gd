@@ -20,11 +20,11 @@ func _ready():
 	# Decrease the available bombs.
 	mainNode.phaseBombsAvailable -=1 
 
-func setPosition(playerPosition):
+func setPosition(playerTransform):
 	# Called before the bomb is added to the tree, so set the local position.
-	position = playerPosition.origin + Vector2(shotOffset, 0)  # Offset so we don't hit our own ship.
+	position = playerTransform.origin + Vector2(shotOffset, 0)  # Offset so we don't hit our own ship.
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	if myscale.x < 4:
 		myscale.x += .1
 		myscale.y += .1

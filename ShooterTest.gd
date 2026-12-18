@@ -27,7 +27,7 @@ func gameStart():
 	gameRunning = true
 	$Music.playing = true
 	
-func _process(delta):
+func _process(_delta):
 	if !gameRunning or paused:
 			return
 			
