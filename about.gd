@@ -15,6 +15,8 @@ func _ready():
 #	pass
 
 func _on_Back_pressed():
-	get_tree().change_scene_to_file("res://IntroScreen.tscn")
+	# Go back through Main, not straight to IntroScreen: the title screen needs
+	# Main as its parent to start a game (Main shows the title screen itself).
+	get_tree().change_scene_to_file("res://Main.tscn")
 	pass
 
