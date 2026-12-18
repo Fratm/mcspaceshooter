@@ -126,8 +126,13 @@ a preset for it in the same dialog.
 
 ## License
 
-Copyright 2019 Steve "Fratm" Johnson.
+Copyright (C) 2019 Steve "Fratm" Johnson.
 
-The game code is released under the MIT License. The full text is on the
-in-game *About* screen. Third-party assets keep their own licenses, as listed
-under [Credits](#credits).
+Shooty McSpaceShooter is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version. See [`LICENSE`](LICENSE) for the full text.
+
+The GPL covers the game's code and the project files written for it.
+Third-party assets keep their own licenses, as listed under
+[Credits](#credits).
