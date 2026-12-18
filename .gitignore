@@ -1,2 +1,5 @@
 /bin/*
 /.import/*
+
+# Godot 4 cache
+/.godot/

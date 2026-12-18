@@ -1,4 +1,5 @@
 extends Path2D
+@onready var ufofollow = get_node("follow")
 
 # class member variables go here, for example:
 # var a = 2
@@ -11,5 +12,4 @@ func _ready():
 
 #func _process(delta):
 func _process(delta):
-	ufofollow.set_offset(ufofollow.get_offset() + 150 * delta)
-	print ("Cant think!")
+	ufofollow.progress += 150 * delta

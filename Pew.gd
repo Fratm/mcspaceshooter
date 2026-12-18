@@ -1,4 +1,4 @@
-extends KinematicBody2D
+extends CharacterBody2D
 const UP = Vector2(0,-1)
 const SPEED = 600
 var motion = Vector2()
@@ -16,5 +16,8 @@ func _ready():
 func _physics_process(delta):
 		motion.x = SPEED
 		#motion.y = GRAVITY
-		motion = move_and_slide(motion, UP)
+		set_velocity(motion)
+		set_up_direction(UP)
+		move_and_slide()
+		motion = velocity
 		print (motion.y)

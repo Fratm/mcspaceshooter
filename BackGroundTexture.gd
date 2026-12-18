@@ -11,8 +11,8 @@ func _ready():
 	pass
 
 func _process(delta):
-	var rectX = rect_position.x - scrollSpeed
-	var rectY =  rect_position.y
-	rect_position -= Vector2(rectX,rectY)
+	var rectX = position.x - scrollSpeed
+	var rectY =  position.y
+	position -= Vector2(rectX,rectY)
 	print ("Moving bg : " +str(rectX))
 	pass

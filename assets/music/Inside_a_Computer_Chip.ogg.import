@@ -1,15 +1,19 @@
 [remap]
 
-importer="ogg_vorbis"
-type="AudioStreamOGGVorbis"
-path="res://.import/Inside_a_Computer_Chip.ogg-2ada4002e4a5044288495f178e2d9182.oggstr"
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bghl1ghf008w3"
+path="res://.godot/imported/Inside_a_Computer_Chip.ogg-2ada4002e4a5044288495f178e2d9182.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/music/Inside_a_Computer_Chip.ogg"
-dest_files=[ "res://.import/Inside_a_Computer_Chip.ogg-2ada4002e4a5044288495f178e2d9182.oggstr" ]
+dest_files=["res://.godot/imported/Inside_a_Computer_Chip.ogg-2ada4002e4a5044288495f178e2d9182.oggvorbisstr"]
 
 [params]
 
 loop=true
 loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,15 +1,19 @@
 [remap]
 
-importer="ogg_vorbis"
-type="AudioStreamOGGVorbis"
-path="res://.import/Spring.ogg-21cf8c2d8b31b7b0c3d40148a5cd4352.oggstr"
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dslana4wna0eo"
+path="res://.godot/imported/Spring.ogg-21cf8c2d8b31b7b0c3d40148a5cd4352.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/music/Spring.ogg"
-dest_files=[ "res://.import/Spring.ogg-21cf8c2d8b31b7b0c3d40148a5cd4352.oggstr" ]
+dest_files=["res://.godot/imported/Spring.ogg-21cf8c2d8b31b7b0c3d40148a5cd4352.oggvorbisstr"]
 
 [params]
 
 loop=true
 loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

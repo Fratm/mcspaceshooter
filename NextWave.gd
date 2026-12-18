@@ -5,7 +5,7 @@ extends Node2D
 # var b = "textvar"
 
 func _ready():
-	var borderNode = get_tree().get_root().find_node("pf", true, false)
+	var borderNode = get_tree().get_root().find_child("pf", true, false)
 	borderNode.hide()
 	# Initialization here
 	pass
@@ -16,6 +16,6 @@ func _ready():
 #	pass
 
 func _on_Timer_timeout():
-	var borderNode = get_tree().get_root().find_node("pf", true, false)
+	var borderNode = get_tree().get_root().find_child("pf", true, false)
 	borderNode.show()
 	queue_free()

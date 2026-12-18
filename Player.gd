@@ -1,4 +1,4 @@
-extends KinematicBody2D
+extends CharacterBody2D
 
 var bullet = preload("res://Bullet.tscn")  # Loads up the bullet object
 var fbomb = preload("res://PhaseBomb.tscn") # Load fuzzy bomb
@@ -17,28 +17,26 @@ var shake_amount = 0
 func _ready():
 	# Called every time the node is added to the scene.
 	# Initialization here
-	screensize = get_viewport().size.y
+	screensize = get_viewport_rect().size.y
 
 func selfDestruct():
-	$Sprite.play("explosion")
+	$Sprite2D.play("explosion")
 	print ("Self Destruct!")
-	yield($Sprite,"animation_finished")
+	await $Sprite2D.animation_finished
 	print ("Destruction Sequence Completed!")
 	return
 
 
 
 func reHomeShip(newlocx,newlocy):
-	var currentloc = get_global_transform()
-	currentloc[2] = Vector2(newlocx,newlocy) # Copy X and Y to Original -- Not touching anything else
-	transform = currentloc # Stuff it into the Pew tranform 
+	global_position = Vector2(newlocx,newlocy)
 	return
 
 func deployShields():
-	$Sprite.play("shield")
+	$Sprite2D.play("shield")
 	$shieldHit.play()
-	yield($Sprite,"animation_finished")
-	$Sprite.play("default")
+	await $Sprite2D.animation_finished
+	$Sprite2D.play("default")
 	$shieldHit.stop()
 	
 func _physics_process(delta):
@@ -51,20 +49,20 @@ func _physics_process(delta):
 	playerPos = (self.get_global_transform())
 	motion.y += GRAVITY
 # Let's deal with Up Down movement
-	if Input.is_action_pressed("ui_up") && playerPos[2].y > 45:
+	if Input.is_action_pressed("ui_up") && playerPos.origin.y > 45:
 		#$playerSprite.flip_h = false
 		#$playerSprite.transform.get_rotation()
 		motion.y = -SPEED
-	elif Input.is_action_pressed("ui_down") && playerPos[2].y < 1080:
+	elif Input.is_action_pressed("ui_down") && playerPos.origin.y < 1080:
 		#$playerSprite.flip_h = true
 		motion.y = SPEED
 	else:
 		motion.y = 0
 		anim = "idle"
 # Right and left movement.
-	if Input.is_action_pressed("ui_right") && playerPos[2].x < 1800:
+	if Input.is_action_pressed("ui_right") && playerPos.origin.x < 1800:
 		motion.x = SPEED
-	elif Input.is_action_pressed("ui_left") && playerPos[2].x > 68:
+	elif Input.is_action_pressed("ui_left") && playerPos.origin.x > 68:
 		motion.x = -SPEED
 	else:
 		motion.x =0
@@ -76,22 +74,25 @@ func _physics_process(delta):
 	
 	if (Input.is_action_pressed("ui_select") && !ishooting):
 		ishooting = true
-		myShot = bullet.instance()
+		myShot = bullet.instantiate()
 		myShot.setBulletPosition(playerPos)
 		get_parent().add_child(myShot)
 		$sound.play()
 		
 		
 		
-	motion = move_and_slide(motion, UP)
+	set_velocity(motion)
+	set_up_direction(UP)
+	move_and_slide()
+	motion = velocity
 	var lastMotion = motion.y
 
 func _input(event):
 	#Launch fbomb here!
-		if event is InputEventKey and char(event.scancode) == "F" && get_node("../../").phasebombfired == false:
+		if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F && get_node("../../").phasebombfired == false:
 			playerPos = (self.get_global_transform())
 			get_node("../../").phasebombfired = true
-			var myfbomb = fbomb.instance()
+			var myfbomb = fbomb.instantiate()
 			myfbomb.setPosition(playerPos)
 			get_parent().add_child(myfbomb)
 	

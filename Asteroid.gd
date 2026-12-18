@@ -12,31 +12,28 @@ var roidPos = Vector2()
 func _ready():
 	# Called every time the node is added to the scene.
 	# Initialization here
-	$Sprite.play("0")
+	$Sprite2D.play("0")
 	
 #Debug Fnction DELETE ME
 func _input(event):
 	if event is InputEventKey:
-		if  event.pressed and event.scancode == KEY_B:
+		if  event.pressed and event.keycode == KEY_B:
 			spawnBonus()
-		elif event.pressed and event.scancode == KEY_N:
+		elif event.pressed and event.keycode == KEY_N:
 			spawnUFO()
-		elif event.pressed and event.scancode == KEY_H:
-			var playership = get_tree().get_root().find_node("player", true, false)
+		elif event.pressed and event.keycode == KEY_H:
+			var playership = get_tree().get_root().find_child("player", true, false)
 			playership.reHomeShip(112.5,522.7)
 
 
 func setRoidPosition(roidPosition):
-	var original = get_global_transform()
-	var newSpawn = original
-	newSpawn[2] = roidPosition
-	var velo = Vector2(500,0)
-	linear_velocity = (velo)
-	Transform(newSpawn)
+	position = roidPosition
+	linear_velocity = Vector2(500,0)
 	
 func _on_Asteroid_body_entered( body ):
 	# Lets get the node id of what we hit.
-	var test = get_colliding_bodies()  
+	# In Godot 4 use the body passed by the signal instead of get_colliding_bodies().
+	var test = [body]
 	
 	# If we are already processing a hit on this roid, lets return, to prevent race conditions
 	if hitprocess:
@@ -46,14 +43,14 @@ func _on_Asteroid_body_entered( body ):
 	hitprocess = true  # Set this flag so we can't double tap during animations.
 	
 	# Find the border walls.
-	var borderNode = get_tree().get_root().find_node("pf", true, false)
+	var borderNode = get_tree().get_root().find_child("pf", true, false)
 	
 	# Find the player
-	var playership = get_tree().get_root().find_node("player", true, false)
+	var playership = get_tree().get_root().find_child("player", true, false)
 	
 	if playership == test[0]:
 		playership.deployShields()
-		apply_impulse(Vector2(0,0),Vector2(500,90))
+		apply_impulse(Vector2(500,90))  # Godot 4: apply_impulse(impulse, position)
 		get_node("../../").shields -= 25
 		
 		
@@ -80,19 +77,19 @@ func _on_Asteroid_body_entered( body ):
 	
 	#If this kills the asteroid, then we will decrease counter, and de-spawn the roid.
 	if (myLife <= 0) :
-		$Sprite.play("explosion")
+		$Sprite2D.play("explosion")
 		$explosionSound.play()
 		## Decrease the roid counter.
 		var CurrentRoidCount = get_node("../../").roidCount
 		CurrentRoidCount -= 1
 		get_node("../../").roidCount = CurrentRoidCount
 		
-		yield($explosionSound, "finished") # Finish out animation before removing object.
+		await $explosionSound.finished # Finish out animation before removing object.
 		queue_free()
 		hitCount = 0
 		#$Sprite.play(var2str(hitCount))
 	else:
-		$Sprite.play("explosion")
+		$Sprite2D.play("explosion")
 		
 		var currentScore = get_node("../../").score
 		var newScore = str(currentScore + 10)
@@ -101,7 +98,7 @@ func _on_Asteroid_body_entered( body ):
 		#$Sprite.play(var2str(hitCount))
 		# Did we spawn a prize??
 		randomize()
-		var prizeChance = int ( rand_range(100 , 1000) )
+		var prizeChance = int ( randf_range(100 , 1000) )
 		if prizeChance > 800 && prizeChance < 825:
 			#Spawn the bonusItem
 			spawnBonus()
@@ -112,16 +109,16 @@ func _on_Asteroid_body_entered( body ):
 func spawnBonus():
 	roidPos = (self.get_global_transform())
 	#roidPos.x = roidPos.x - 10
-	var myBonus = bonusItem.instance()
+	var myBonus = bonusItem.instantiate()
 	myBonus.setBonusPosition(roidPos)
 	get_parent().add_child(myBonus) 
 
 func spawnUFO():
-	var myUFO = ufo.instance()
+	var myUFO = ufo.instantiate()
 	get_parent().add_child(myUFO)
 
 func _on_Sprite_animation_finished():
-	$Sprite.play(var2str(hitCount))
+	$Sprite2D.play(str(hitCount))
 	pass # replace with function body
 
 

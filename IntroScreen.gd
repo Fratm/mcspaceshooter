@@ -8,7 +8,7 @@ func _ready():
 	# Called every time the node is added to the scene.
 	# Initialization here
 	$introMusic.play()
-	$VideoPlayer.play()
+	$VideoStreamPlayer.play()
 	pass
 
 func _on_ButtonStart_pressed():
@@ -24,5 +24,5 @@ func _on_ButtonQuit_pressed():
 
 
 func _on_ButtonCredits_pressed():
-	get_tree().change_scene("res://about.tscn")
+	get_tree().change_scene_to_file("res://about.tscn")
 	pass

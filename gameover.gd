@@ -30,5 +30,5 @@ func _on_ButtonQuit_pressed():
 
 
 func _on_About_pressed():
-	get_tree().change_scene("res://about.tscn")
+	get_tree().change_scene_to_file("res://about.tscn")
 	pass # replace with function body

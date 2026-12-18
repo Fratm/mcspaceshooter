@@ -16,10 +16,8 @@ func _ready():
 
 func setBulletPosition(playerPosition):
 
-		playerPosition[2].x += shotOffset  # Set to +80 se we don't hit our own ship.
-		orignalPostion = get_global_transform() # Lets grab the current transform..
-		orignalPostion[2] = playerPosition[2] # Copy X and Y to Original -- Not touching anything else
-		transform = orignalPostion # Stuff it into the Pew tranform
+		# Called before the bullet is added to the tree, so set the local position.
+		position = playerPosition.origin + Vector2(shotOffset, 0)  # Offset so we don't hit our own ship.
 		shotFired = true # Set shot fired to tru.
 
 #func _process(delta):
@@ -30,7 +28,7 @@ func setBulletPosition(playerPosition):
 func _physics_process(delta):
 	pass
 
-func _on_onscreen_viewport_exited( viewport ):
+func _on_onscreen_screen_exited():
 	queue_free()
 
 

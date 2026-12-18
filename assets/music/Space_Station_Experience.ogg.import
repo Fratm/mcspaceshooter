@@ -1,15 +1,19 @@
 [remap]
 
-importer="ogg_vorbis"
-type="AudioStreamOGGVorbis"
-path="res://.import/Space_Station_Experience.ogg-fab243a98b7b6c4293ef499087da3eab.oggstr"
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bfqwvnsp857f6"
+path="res://.godot/imported/Space_Station_Experience.ogg-fab243a98b7b6c4293ef499087da3eab.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/music/Space_Station_Experience.ogg"
-dest_files=[ "res://.import/Space_Station_Experience.ogg-fab243a98b7b6c4293ef499087da3eab.oggstr" ]
+dest_files=["res://.godot/imported/Space_Station_Experience.ogg-fab243a98b7b6c4293ef499087da3eab.oggvorbisstr"]
 
 [params]
 
 loop=true
 loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

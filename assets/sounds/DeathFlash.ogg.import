@@ -1,15 +1,19 @@
 [remap]
 
-importer="ogg_vorbis"
-type="AudioStreamOGGVorbis"
-path="res://.import/DeathFlash.ogg-57eaf841e4a16a69c228b4e64a542a39.oggstr"
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cuwoie3xkushj"
+path="res://.godot/imported/DeathFlash.ogg-57eaf841e4a16a69c228b4e64a542a39.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/sounds/DeathFlash.ogg"
-dest_files=[ "res://.import/DeathFlash.ogg-57eaf841e4a16a69c228b4e64a542a39.oggstr" ]
+dest_files=["res://.godot/imported/DeathFlash.ogg-57eaf841e4a16a69c228b4e64a542a39.oggvorbisstr"]
 
 [params]
 
 loop=false
 loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

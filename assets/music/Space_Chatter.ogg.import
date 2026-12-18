@@ -1,15 +1,19 @@
 [remap]
 
-importer="ogg_vorbis"
-type="AudioStreamOGGVorbis"
-path="res://.import/Space_Chatter.ogg-01eda2bdfbcf9e12ceeb0058cdff5fff.oggstr"
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://caoro6gyslusy"
+path="res://.godot/imported/Space_Chatter.ogg-01eda2bdfbcf9e12ceeb0058cdff5fff.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/music/Space_Chatter.ogg"
-dest_files=[ "res://.import/Space_Chatter.ogg-01eda2bdfbcf9e12ceeb0058cdff5fff.oggstr" ]
+dest_files=["res://.godot/imported/Space_Chatter.ogg-01eda2bdfbcf9e12ceeb0058cdff5fff.oggvorbisstr"]
 
 [params]
 
 loop=true
 loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

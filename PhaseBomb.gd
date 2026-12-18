@@ -12,23 +12,25 @@ var mainNode
 
 func _ready():
 	# If we have no bombs to launch, just die.
-	mainNode = get_tree().get_root().find_node("Main", true, false)
+	mainNode = get_tree().get_root().find_child("Main", true, false)
 	if mainNode.phaseBombsAvailable < 1:
+		mainNode.phasebombfired = false
 		queue_free()
+		return
 	# Decrease the available bombs.
 	mainNode.phaseBombsAvailable -=1 
 
 func setPosition(playerPosition):
-	playerPosition[2].x += shotOffset  # Set to +80 se we don't hit our own ship.
-	orignalPostion = get_global_transform() # Lets grab the current transform..
-	orignalPostion[2] = playerPosition[2] # Copy X and Y to Original -- Not touching anything else
-	transform = orignalPostion # Stuff it into the transform
+	# Called before the bomb is added to the tree, so set the local position.
+	position = playerPosition.origin + Vector2(shotOffset, 0)  # Offset so we don't hit our own ship.
 
 func _physics_process(delta):
 	if myscale.x < 4:
 		myscale.x += .1
 		myscale.y += .1
-		set_scale(myscale)
+		# Godot 4 physics resets the scale of a RigidBody2D, so scale its children instead.
+		$Sprite2D.scale = myscale
+		$CollisionShape2D.scale = myscale
 	else:
 		mainNode.phasebombfired = false
 		queue_free()

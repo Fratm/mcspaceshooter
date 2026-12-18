@@ -7,7 +7,7 @@ var mainNode
 
 func _ready():
 	print ("Canvas Layer is ready!")
-	mainNode = get_tree().get_root().find_node("Main", true, false)
+	mainNode = get_tree().get_root().find_child("Main", true, false)
 	decRoidCount()
 
 

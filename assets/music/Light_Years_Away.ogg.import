@@ -1,15 +1,19 @@
 [remap]
 
-importer="ogg_vorbis"
-type="AudioStreamOGGVorbis"
-path="res://.import/Light_Years_Away.ogg-49333cf86cea501f6c50ebc72ae1629e.oggstr"
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ckj3ksqg2i4at"
+path="res://.godot/imported/Light_Years_Away.ogg-49333cf86cea501f6c50ebc72ae1629e.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/music/Light_Years_Away.ogg"
-dest_files=[ "res://.import/Light_Years_Away.ogg-49333cf86cea501f6c50ebc72ae1629e.oggstr" ]
+dest_files=["res://.godot/imported/Light_Years_Away.ogg-49333cf86cea501f6c50ebc72ae1629e.oggvorbisstr"]
 
 [params]
 
 loop=true
 loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,15 +1,19 @@
 [remap]
 
-importer="ogg_vorbis"
-type="AudioStreamOGGVorbis"
-path="res://.import/Meteor.ogg-86c86dc4c492f2c2ceb3b63c90bbc9ee.oggstr"
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dnte46q4jyhjf"
+path="res://.godot/imported/Meteor.ogg-86c86dc4c492f2c2ceb3b63c90bbc9ee.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/music/Meteor.ogg"
-dest_files=[ "res://.import/Meteor.ogg-86c86dc4c492f2c2ceb3b63c90bbc9ee.oggstr" ]
+dest_files=["res://.godot/imported/Meteor.ogg-86c86dc4c492f2c2ceb3b63c90bbc9ee.oggvorbisstr"]
 
 [params]
 
 loop=true
 loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

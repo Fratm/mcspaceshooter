@@ -1,15 +1,19 @@
 [remap]
 
-importer="ogg_vorbis"
-type="AudioStreamOGGVorbis"
-path="res://.import/Selfie_Stick.ogg-93508b86a29721bcb071f2ff36d7c935.oggstr"
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c4lk461kt65q3"
+path="res://.godot/imported/Selfie_Stick.ogg-93508b86a29721bcb071f2ff36d7c935.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/music/Selfie_Stick.ogg"
-dest_files=[ "res://.import/Selfie_Stick.ogg-93508b86a29721bcb071f2ff36d7c935.oggstr" ]
+dest_files=["res://.godot/imported/Selfie_Stick.ogg-93508b86a29721bcb071f2ff36d7c935.oggvorbisstr"]
 
 [params]
 
 loop=true
 loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

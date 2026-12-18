@@ -1,4 +1,4 @@
-extends VideoPlayer
+extends VideoStreamPlayer
 
 # class member variables go here, for example:
 # var a = 2

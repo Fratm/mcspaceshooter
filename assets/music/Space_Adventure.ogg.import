@@ -1,15 +1,19 @@
 [remap]
 
-importer="ogg_vorbis"
-type="AudioStreamOGGVorbis"
-path="res://.import/Space_Adventure.ogg-d52db8525da461f134e6755171193169.oggstr"
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://vunn7msoshp8"
+path="res://.godot/imported/Space_Adventure.ogg-d52db8525da461f134e6755171193169.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/music/Space_Adventure.ogg"
-dest_files=[ "res://.import/Space_Adventure.ogg-d52db8525da461f134e6755171193169.oggstr" ]
+dest_files=["res://.godot/imported/Space_Adventure.ogg-d52db8525da461f134e6755171193169.oggvorbisstr"]
 
 [params]
 
 loop=true
 loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

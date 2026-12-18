@@ -6,8 +6,8 @@ var fragments = preload("res://Fragment.tscn")
 
 func _ready():
 	randomize()
-	var fragCount = int (rand_range(10, 20) )
+	var fragCount = int (randf_range(10, 20) )
 	for i in range(fragCount):
-		var myFrag = fragments.instance()
+		var myFrag = fragments.instantiate()
 		add_child(myFrag)
 		

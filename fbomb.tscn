@@ -1,9 +1,6 @@
-[gd_scene load_steps=2 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://fbomb.gd" type="Script" id=1]
+[ext_resource type="Script" path="res://fbomb.gd" id="1"]
 
-[node name="fbomb" type="Node2D" index="0"]
-
-script = ExtResource( 1 )
-
-
+[node name="fbomb" type="Node2D" unique_id=1083377806]
+script = ExtResource("1")

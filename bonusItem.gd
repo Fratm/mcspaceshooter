@@ -14,22 +14,18 @@ func _ready():
 		get_node("../../").bonusSpawned = true
 
 func _process(delta):
-	$Sprite.rotation +=1
+	$Sprite2D.rotation +=1
 	
 func setBonusPosition(bonusPosition):
 	return
-	var original = get_global_transform()
-	var newSpawn = original
-	newSpawn[2] = bonusPosition
-	var velo = Vector2(500,0)
-	linear_velocity = (velo)
-	Transform(newSpawn)
+	position = bonusPosition.origin
+	linear_velocity = Vector2(500,0)
 
 
 func _on_bonusItem_body_entered( body ):
-	var test = get_colliding_bodies() 
-	var playership = get_tree().get_root().find_node("player", true, false)
-	var borderNode = get_tree().get_root().find_node("pf", true, false)
+	var test = [body]
+	var playership = get_tree().get_root().find_child("player", true, false)
+	var borderNode = get_tree().get_root().find_child("pf", true, false)
 	# Test if player hit the bonus item.
 	if playership == test[0]:
 		playership.deployShields()

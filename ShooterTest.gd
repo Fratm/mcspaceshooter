@@ -15,14 +15,14 @@ var paused = false
 func _ready():
 	#spawnRoid()
 	get_node("./overlay/roidCounter").set_text( str(roidCount) )
-	var myIntro = introScreen.instance()
+	var myIntro = introScreen.instantiate()
 	add_child(myIntro)
 	#gameStart()
 
 
 
 func gameStart():
-	var myPlayer = player.instance()
+	var myPlayer = player.instantiate()
 	add_child(myPlayer)
 	gameRunning = true
 	$Music.playing = true
@@ -35,10 +35,10 @@ func _process(delta):
 	if roidsLeft <= 0 && gameRunning:
 		#Show interstential screen.
 		if currentWave >= 1 :
-			var between = nextwave.instance()
+			var between = nextwave.instantiate()
 			paused = true
 			add_child(between)
-			yield(between, "tree_exited")
+			await between.tree_exited
 			paused = false
 			
 		currentWave += 1
@@ -52,11 +52,11 @@ func _process(delta):
 func spawnRoid():
 	print ("Spawning " + str(roidCount) + " Roids.")
 	for i in range(roidCount):
-		var myRoid = roid.instance()
+		var myRoid = roid.instantiate()
 		randomize()
-		var x = rand_range(1500,  1800)
-		var y = rand_range (100, 980) 
-		var vel = rand_range(100, 350)
+		var x = randf_range(1500,  1800)
+		var y = randf_range (100, 980) 
+		var vel = randf_range(100, 350)
 		#myRoid.linear_velocity(Vector2(0,vel))
 		myRoid.position = Vector2(x,y)
 		myRoid.linear_velocity = Vector2(int(-vel),0)

@@ -1,15 +1,19 @@
 [remap]
 
-importer="ogg_vorbis"
-type="AudioStreamOGGVorbis"
-path="res://.import/laserfire01.ogg-ab9f3e253a9807ab5fc45e454e775571.oggstr"
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://babx0u7hvcr47"
+path="res://.godot/imported/laserfire01.ogg-ab9f3e253a9807ab5fc45e454e775571.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/sounds/laserfire01.ogg"
-dest_files=[ "res://.import/laserfire01.ogg-ab9f3e253a9807ab5fc45e454e775571.oggstr" ]
+dest_files=["res://.godot/imported/laserfire01.ogg-ab9f3e253a9807ab5fc45e454e775571.oggvorbisstr"]
 
 [params]
 
 loop=false
 loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -15,6 +15,6 @@ func _ready():
 #	pass
 
 func _on_Back_pressed():
-	get_tree().change_scene("res://IntroScreen.tscn")
+	get_tree().change_scene_to_file("res://IntroScreen.tscn")
 	pass
 
