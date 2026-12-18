@@ -1,7 +1,19 @@
 [gd_scene format=3]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_tuip0"]
+friction = 0.0
+bounce = 1.0
+
 [sub_resource type="RectangleShape2D" id="1"]
 size = Vector2(3275.38, 20)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_nnbri"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1vcar"]
+friction = 0.0
+bounce = 1.0
 
 [sub_resource type="RectangleShape2D" id="2"]
 size = Vector2(57.6716, 1055.22)
@@ -12,18 +24,21 @@ size = Vector2(20, 1037.576)
 [node name="borders" type="Node" unique_id=2048920480]
 
 [node name="Top" type="StaticBody2D" parent="." unique_id=1285274910]
+physics_material_override = SubResource("PhysicsMaterial_tuip0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Top" unique_id=864809031]
 position = Vector2(986.338, 0)
 shape = SubResource("1")
 
 [node name="Bottom" type="StaticBody2D" parent="." unique_id=1991464402]
+physics_material_override = SubResource("PhysicsMaterial_nnbri")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bottom" unique_id=1773831869]
 position = Vector2(965.79, 1106.21)
 shape = SubResource("1")
 
 [node name="Rightwall" type="StaticBody2D" parent="." unique_id=469076825]
+physics_material_override = SubResource("PhysicsMaterial_1vcar")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rightwall" unique_id=1453035937]
 position = Vector2(1964.34, 544.635)

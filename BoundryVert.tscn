@@ -1,9 +1,13 @@
 [gd_scene format=3]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sh1gf"]
+bounce = 1.0
+
 [sub_resource type="RectangleShape2D" id="1"]
 size = Vector2(20, 1466.232)
 
 [node name="BoundryVert" type="StaticBody2D" unique_id=781771962]
+physics_material_override = SubResource("PhysicsMaterial_sh1gf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1237512798]
 position = Vector2(1906.92, 471.958)

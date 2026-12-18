@@ -3,11 +3,15 @@
 [ext_resource type="Script" path="res://bonusItem.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/bonusItem.png" id="2"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_l0u3f"]
+friction = 0.0
+
 [sub_resource type="RectangleShape2D" id="1"]
 size = Vector2(64.656, 45.8156)
 
 [node name="bonusItem" type="RigidBody2D" unique_id=31108187]
 position = Vector2(1682.69, 531.005)
+physics_material_override = SubResource("PhysicsMaterial_l0u3f")
 gravity_scale = 0.0
 contact_monitor = true
 max_contacts_reported = 1

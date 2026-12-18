@@ -16,10 +16,10 @@ func _ready():
 func _process(_delta):
 	$Sprite2D.rotation +=1
 	
-# Currently a no-op (as in the original game): the bonus item spawns at the
-# position set in bonusItem.tscn rather than where the asteroid was.
-func setBonusPosition(_bonusPosition):
-	pass
+# Called before the bonus is added to the tree, with the asteroid's position
+# in the shared parent (the play field).
+func setBonusPosition(bonusPosition):
+	position = bonusPosition
 
 
 func _on_bonusItem_body_entered( body ):

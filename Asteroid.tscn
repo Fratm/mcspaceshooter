@@ -54,6 +54,9 @@
 [ext_resource type="Texture2D" path="res://assets/small/a10015.png" id="52"]
 [ext_resource type="AudioStream" path="res://assets/sounds/rumble.ogg" id="53"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_iyd3o"]
+friction = 0.0
+
 [sub_resource type="SpriteFrames" id="1"]
 animations = [{
 "frames": [{
@@ -235,6 +238,7 @@ radius = 81.6401
 
 [node name="Asteroid" type="RigidBody2D" unique_id=319553995]
 collision_mask = 1024
+physics_material_override = SubResource("PhysicsMaterial_iyd3o")
 gravity_scale = 0.0
 contact_monitor = true
 max_contacts_reported = 1

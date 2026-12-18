@@ -8,7 +8,6 @@ var ufo = preload("res://UFO.tscn")
 var myLife = 100
 var hitCount = 0
 var hitprocess = false
-var roidPos = Vector2()
 func _ready():
 	# Called every time the node is added to the scene.
 	# Initialization here
@@ -114,11 +113,11 @@ func _on_Asteroid_body_entered( body ):
 
 
 func spawnBonus():
-	roidPos = (self.get_global_transform())
-	#roidPos.x = roidPos.x - 10
+	# Drop the bonus where this asteroid is. Both share the same parent (the play field).
 	var myBonus = bonusItem.instantiate()
-	myBonus.setBonusPosition(roidPos)
-	get_parent().add_child(myBonus) 
+	myBonus.setBonusPosition(position)
+	myBonus.add_collision_exception_with(self)  # Don't let the bonus and this roid shove each other apart.
+	get_parent().add_child(myBonus)
 
 func spawnUFO():
 	var myUFO = ufo.instantiate()

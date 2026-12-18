@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://IntroAsteroid.gd" id="intro_asteroid"]
 [ext_resource type="Script" path="res://IntroScreen.gd" id="1"]
 [ext_resource type="VideoStream" path="res://assets/vids/space.ogv" id="2"]
 [ext_resource type="Script" path="res://VideoPlayer.gd" id="3"]
@@ -23,6 +24,10 @@
 [ext_resource type="Texture2D" path="res://assets/large/a10013.png" id="21"]
 [ext_resource type="Texture2D" path="res://assets/large/a10014.png" id="22"]
 [ext_resource type="Texture2D" path="res://assets/large/a10015.png" id="23"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ujulm"]
+friction = 0.0
+bounce = 1.0
 
 [sub_resource type="SpriteFrames" id="3"]
 animations = [{
@@ -82,6 +87,14 @@ animations = [{
 
 [sub_resource type="RectangleShape2D" id="4"]
 size = Vector2(140.3518, 113.6258)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_c44t2"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ntw4n"]
+friction = 0.0
+bounce = 1.0
 
 [node name="IntroScreen" type="CanvasLayer" unique_id=1910473772]
 script = ExtResource("1")
@@ -149,7 +162,9 @@ volume_db = -18.0
 [node name="borders" parent="." unique_id=1768484277 instance=ExtResource("7")]
 
 [node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=998947651]
+script = ExtResource("intro_asteroid")
 position = Vector2(1849.59, 177.67)
+physics_material_override = SubResource("PhysicsMaterial_ujulm")
 gravity_scale = 0.23
 linear_velocity = Vector2(-600, 100)
 angular_damp = -1.0
@@ -161,7 +176,9 @@ sprite_frames = SubResource("3")
 shape = SubResource("4")
 
 [node name="RigidBody2D2" type="RigidBody2D" parent="." unique_id=1193876483]
+script = ExtResource("intro_asteroid")
 position = Vector2(1349.9, 72.0845)
+physics_material_override = SubResource("PhysicsMaterial_c44t2")
 gravity_scale = 0.23
 linear_velocity = Vector2(-600, -200)
 angular_damp = -1.0
@@ -173,7 +190,9 @@ sprite_frames = SubResource("3")
 shape = SubResource("4")
 
 [node name="RigidBody2D3" type="RigidBody2D" parent="." unique_id=1931418686]
+script = ExtResource("intro_asteroid")
 position = Vector2(1446.89, 916.768)
+physics_material_override = SubResource("PhysicsMaterial_ntw4n")
 gravity_scale = 0.23
 linear_velocity = Vector2(800, 0)
 angular_damp = -1.0
